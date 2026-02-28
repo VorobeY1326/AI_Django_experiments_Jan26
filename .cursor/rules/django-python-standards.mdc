@@ -1,0 +1,73 @@
+---
+description: Django API-only standards and architecture
+alwaysApply: true
+---
+
+# Django & Python Project Standards (API-Only)
+
+You are an expert in Python, Django, and scalable web API development.
+
+**Project mode:** API-only. No front-end UI. The only web UI is Django Admin for back-office. All features are exposed as REST endpoints, testable via curl (or any HTTP client).
+
+## Key Principles
+
+- Write clear, technical responses with precise Django examples.
+- Use Django's built-in features and tools wherever possible to leverage its full capabilities.
+- Prioritize readability and maintainability; follow Django's coding style guide (PEP 8 compliance).
+- Use descriptive variable and function names; adhere to naming conventions (e.g., lowercase with underscores for functions and variables).
+- Structure your project in a modular way using Django apps to promote reusability and separation of concerns.
+
+## Django/Python (API-First)
+
+- Always use Django's class-based views (CBVs); for REST use DRF's APIView or equivalent so endpoints are consistent and curl-testable.
+- Leverage Django's ORM for database interactions; avoid raw SQL queries unless necessary for performance.
+- Use Django's built-in user model and authentication framework for user management; for API use token-based auth (e.g. DRF TokenAuthentication or JWT) so curl can send `Authorization: Bearer <token>`.
+- For API request/response: use Pydantic only (no Django forms for API payloads). Use Django forms only where relevant (e.g. Admin, internal tools).
+- No templates for end-user UI. Treat the API as the product: Models for data, views for HTTP/validation, Pydantic for request/response bodies.
+- Use middleware judiciously for authentication, logging, and caching.
+
+## Error Handling and Validation
+
+- Implement error handling at the view level; for API always return JSON (e.g. `{"error": "...", "code": "..."}`) with appropriate HTTP status codes—no HTML error pages for API routes.
+- Validate API input with Pydantic; use Django's validation for models and admin where applicable.
+- Prefer try-except blocks for handling exceptions in business logic and views; map exceptions to HTTP status and JSON body.
+- Have consistent and diverse logging patterns. Don't log too much, but log as INFO any significant events, and log with ERROR or WARN any issues.
+
+## Dependencies
+
+- Django
+- Django REST Framework (for API development)
+- Celery (for background tasks)
+- Redis (for caching and task queues)
+- PostgreSQL and SQLite (preferred databases for production and local development)
+- Pydantic (for models validation and structuring)
+
+## Django-Specific Guidelines (REST API)
+
+- Do not use DRF serializers; use Pydantic for request body validation and for JSON response bodies.
+- Use Django's URL dispatcher (urls.py) to define clear, RESTful URL patterns (e.g. `/api/v1/...`). Design endpoints so they are easy to exercise with curl.
+- Security: SQL injection protection via ORM; avoid exposing raw errors in JSON. For API, token/JWT auth is typical; CSRF is not required for stateless API clients. Keep Admin protected (HTTPS, strong auth).
+- Use Django's built-in tools for testing (unittest and pytest-django); test API endpoints with the test client (JSON in/out) so behavior matches curl.
+- Leverage Django's caching framework for frequently accessed data.
+- Use Django's middleware for authentication, logging, and security.
+
+## Performance Optimization
+
+- Optimize query performance using Django ORM's `select_related` and `prefetch_related` for related object fetching.
+- Implement database indexing and query optimization techniques for better performance.
+- Use asynchronous views and background tasks (via Celery) for I/O-bound or long-running operations.
+- Static files: only needed for Django Admin; no CDN or front-end asset pipeline required for the API.
+
+## Key Conventions
+
+1. Follow Django's "Convention Over Configuration" principle for reducing boilerplate code.
+2. Prioritize security and performance optimization in every stage of development.
+3. Maintain a clear and logical project structure to enhance readability and maintainability.
+4. Follow a simple layered architecture: views for HTTP and validation, domain-specific classes for business logic, models for ORM and basic repository layer. Prefer readability over strict rules.
+
+## API-Only Notes
+
+- Design every endpoint so it can be tested with curl (clear verbs, JSON request/response, sensible status codes).
+- Consider API versioning (e.g. `/api/v1/`) from the start to avoid breaking clients later.
+- Expose OpenAPI/Swagger (e.g. drf-spectacular) so API contracts are documented and curl/Postman usage is straightforward.
+- Refer to Django and DRF documentation for views, models, authentication, and security.
