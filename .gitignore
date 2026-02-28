@@ -21,7 +21,6 @@ local_settings.py
 
 # IDE
 .idea/
-.vscode/
 *.swp
 *.swo
 
