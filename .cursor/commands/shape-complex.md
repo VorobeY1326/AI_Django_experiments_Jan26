@@ -19,12 +19,17 @@ Produce one high-level document in `docs/shaping/` that:
    - Search and read relevant areas to understand current architecture, models, APIs, and patterns.
    - Identify boundaries (e.g. what is shared vs per-tenant, what touches the DB, what is API-only).
 
-3. **Propose options and clarify**
+3. **Clarify**
+   - Ask any clarifying questions needed to lock scope, behavior, and constraints (e.g. API contract, edge cases, performance, auth).
+   - Do not assume; get explicit answers for decisions that affect the plan.
+
+4. **Propose options and validate**
    - Propose 1–3 high-level approaches or options (e.g. "Option A: single DB with tenant_id everywhere; Option B: schema-per-tenant").
    - For each, briefly state pros/cons or trade-offs.
    - Ask the user which direction they prefer and why, and ask any other questions needed to lock scope and constraints.
+   - Do not go to the next steps until agreed upon the approach and until all the major questions are answered
 
-4. **Draft the high-level steps**
+5. **Draft the high-level steps**
    - Break the feature into **steps** that can be implemented in order (each step can be refined later with **shape-complex-steps**).
    - For each step write:
      - **Goal** – One sentence: what this step achieves when done.
@@ -32,7 +37,7 @@ Produce one high-level document in `docs/shaping/` that:
      - **High-level description** – What to do in a few bullets, without full implementation detail.
    - Order steps so dependencies are clear (e.g. "model and migrations" before "API endpoints").
 
-5. **Write the high-level document**
+6. **Write the high-level document**
    - **Path:** `docs/shaping/<slug>-overview.md` (e.g. `docs/shaping/multi-tenant-overview.md`). Use a short, kebab-case slug.
    - **Structure:**
      - **Summary** – What we’re building and the chosen approach (1–2 paragraphs).
@@ -40,7 +45,7 @@ Produce one high-level document in `docs/shaping/` that:
      - **Steps** – Numbered list; for each step: Goal, Scope, High-level description (as above).
    - Keep it short. The detail lives in the per-step plans produced by **shape-complex-steps**.
 
-6. **Confirm**
+7. **Confirm**
    - Tell the user the document path and that they can run **shape-complex-steps** with this document name (e.g. `multi-tenant-overview`) to generate detailed plans for each step.
 
 ## Rules
