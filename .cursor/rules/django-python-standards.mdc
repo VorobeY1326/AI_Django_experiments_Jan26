@@ -58,6 +58,11 @@ You are an expert in Python, Django, and scalable web API development.
 - Use asynchronous views and background tasks (via Celery) for I/O-bound or long-running operations.
 - Static files: only needed for Django Admin; no CDN or front-end asset pipeline required for the API.
 
+## File and module layout
+
+- **Models, views, schemas:** Follow Django’s pattern of many classes in the same file (e.g. `models.py`, `views.py`, `schemas.py`).
+- **Business logic:** Domain-specific classes with non-trivial logic live in **one class per file**, named after the concern (e.g. `order_service.py` for `OrderCreationService`). Do not combine all such classes in a single generic `services.py`; keep each business service in its own module for clarity and testability.
+
 ## Key Conventions
 
 1. Follow Django's "Convention Over Configuration" principle for reducing boilerplate code.
